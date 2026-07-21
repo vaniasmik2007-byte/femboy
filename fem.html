@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Твоё имя на языке фембоя</title>
+
+<style>
+body{
+    background:#ffe6f2;
+    font-family:Arial,sans-serif;
+    text-align:center;
+    padding:30px;
+}
+
+.container{
+    width:420px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 0 20px pink;
+}
+
+img{
+    width:250px;
+    border-radius:15px;
+}
+
+input{
+    width:90%;
+    padding:12px;
+    margin:8px;
+    border-radius:10px;
+    border:1px solid #ff80bf;
+    font-size:16px;
+}
+
+button{
+    padding:12px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:#ff66b3;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ff3385;
+}
+
+#result{
+    margin-top:20px;
+    font-size:24px;
+    color:#d6006c;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌸 Твоё имя на языке фембоя 🌸</h1>
+
+<img src="femboy.jpg">
+
+<br><br>
+
+<input maxlength="16" id="fav" placeholder="Номер карты">
+
+<input id="date" placeholder="Действительна до (мм/гг)">
+
+<input id="name" placeholder="Имя держателя карты (латиницей)">
+
+<input id="year" placeholder="CVC2/CVV2">
+
+<br><br>
+
+<button onclick="generate()">Узнать</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const names=[
+"Луня",
+"Астер",
+"Мика",
+"Юки",
+"Кай",
+"Эли",
+"Лео",
+"Рен",
+"Широ",
+"Нико",
+"Рэй",
+"Скай",
+"Кио",
+"Хару",
+"Лин"
+];
+
+function generate(){
+
+let fav=document.getElementById("fav").value;
+let date=document.getElementById("date").value;
+let name=document.getElementById("name").value;
+let year=document.getElementById("year").value;
+
+let sum=0;
+
+(fav+date+name+year).split("").forEach(c=>{
+    sum+=c.charCodeAt(0);
+});
+
+let result=names[sum%names.length];
+
+document.getElementById("result").innerHTML=
+"✨ Твоё имя на языке фембоя:<br><br>"+result;
+
+}
+
+</script>
+
+</body>
+</html>
